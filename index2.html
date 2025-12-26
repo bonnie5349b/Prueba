@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Especial</title>
+    <style>
+        body {
+            background-color: #87CEEB; /* El celeste de tu imagen */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .contenedor {
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        h1 { font-size: 1.8rem; color: #333; margin-bottom: 50px; line-height: 1.5; }
+
+        .botones {
+            position: relative;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+
+        #btn-si { background-color: white; color: black; }
+        
+        #btn-no {
+            background-color: white;
+            color: black;
+            position: absolute; /* Importante para que se mueva */
+        }
+
+        /* Estilo para el mensaje de éxito */
+        #mensaje-final {
+            display: none; /* Oculto al inicio */
+            font-size: 2rem;
+            color: #d63384;
+            animation: aparecer 1s ease-in;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenido-principal" class="contenedor">
+        <h1 id="texto-pregunta">
+            No sé cómo lo hiciste, pero te robaste mi corazón. <br>
+            No quiero que me lo devuelvas, solo quiero que lo guardes junto al tuyo. <br><br>
+            Así que pregunto... <br><br>
+            <strong>¿Quieres ser mi Novia?</strong>
+        </h1>
+
+        <div class="botones">
+            <button id="btn-si">Sí</button>
+            <button id="btn-no">No</button>
+        </div>
+    </div>
+
+    <div id="mensaje-final">
+        ¡Sabía que dirías que sí! <br> 
+        ❤️ No iba a aceptar un "No" como respuesta ❤️
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnSi = document.getElementById('btn-si');
+        const contenidoPrincipal = document.getElementById('contenido-principal');
+        const mensajeFinal = document.getElementById('mensaje-final');
+
+        // Función para mover el botón No
+        btnNo.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+            btnNo.style.position = 'fixed';
+        });
+
+        // Función para cuando diga Sí
+        btnSi.addEventListener('click', () => {
+            contenidoPrincipal.style.display = 'none';
+            mensajeFinal.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
